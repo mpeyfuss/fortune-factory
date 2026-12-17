@@ -1,0 +1,566 @@
+:root {
+  --bg: #f3efe6;
+  --surface: #fbf9f3;
+  --surface-alt: #ede7da;
+  --ink: #181615;
+  --ink-muted: #4a443b;
+  --rule: #d5cdbe;
+  --accent: #d9381e;
+  --accent-hover: #bf2f17;
+  --amber: #9a4a07;
+  --amber-soft: #fef0d3;
+  --code-bg: #171513;
+  --code-fg: #f3efe6;
+
+  --font-display: "Bangers", "Impact", sans-serif;
+  --font-body: "Comic Neue", "Comic Sans MS", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* @transientlabs/tl-embeds theme tokens */
+  --radius: 0.25rem;
+  --title-font: var(--font-display);
+  --body-font: var(--font-body);
+  --mono-font: var(--font-mono);
+  --border-width: 1.5px;
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--surface);
+  --secondary: var(--surface-alt);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-alt);
+  --muted-foreground: var(--ink-muted);
+  --border: var(--ink);
+  --input: var(--rule);
+  --dialog: var(--ink);
+  --ring: var(--accent);
+  --destructive: var(--accent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  /* Comic Neue has no weight between 400 and 700; a hairline stroke gives it a touch more body. */
+  -webkit-text-stroke: 0.3px currentColor;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Inline content links. The tl-embeds stylesheet resets underlines, so restore them here. */
+.prose a,
+.table a {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.prose a:hover,
+.table a:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+.prose a[target="_blank"]::after,
+.table a[target="_blank"]::after {
+  content: "\2009↗";
+  font-size: 0.85em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+code,
+pre,
+.mono,
+.code-block {
+  font-family: var(--font-mono);
+  -webkit-text-stroke: 0;
+}
+
+code {
+  font-size: 0.88em;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+
+/* Top bar */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(243, 239, 230, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.7rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.nav-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.testnet-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid currentColor;
+}
+
+/* Page */
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+
+.hero {
+  margin-bottom: 2.5rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(3rem, 7vw, 5rem);
+}
+
+.hero p {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.1rem;
+  color: var(--ink-muted);
+}
+
+.hero .tagline {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.9fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Panels */
+
+.panel {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow: hidden;
+  scroll-margin-top: 5rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 1rem;
+  background: var(--surface-alt);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.panel-body {
+  padding: 1rem;
+}
+
+.panel-body tl-mint-page-721 {
+  display: block;
+  width: 100%;
+  min-height: 240px;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.btn:active {
+  transform: translate(1px, 1px);
+}
+
+.btn--accent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--accent:hover {
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+.btn--sm {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-width: 1px;
+}
+
+/* Preview */
+
+.preview-stage {
+  aspect-ratio: 1 / 1;
+  /* Matches the art's own black frame so subpixel rounding of its canvas never shows a seam. */
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.preview-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.preview-caption {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  flex-wrap: wrap;
+}
+
+.preview-caption p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.preview-caption .preview-caption-note {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+/* Sections */
+
+.section {
+  margin-top: 4.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.section-title {
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.6rem;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prose {
+  max-width: 62ch;
+}
+
+.prose h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.prose p {
+  margin: 0 0 1rem;
+}
+
+.prose p + h3 {
+  margin-top: 1.75rem;
+}
+
+.prose code {
+  background: var(--surface-alt);
+  padding: 0.05rem 0.3rem;
+  border-radius: 2px;
+}
+
+.code-block {
+  margin: 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.code-block figcaption {
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #c9c1b4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+/* Tables */
+
+.table-title {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.table-wrap {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  padding: 0.7rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table tr:last-child th,
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table td.mono {
+  font-size: 0.8rem;
+  word-break: break-all;
+}
+
+.table-action {
+  width: 1%;
+  text-align: right;
+}
+
+/* Mint success dialog (from tl-embeds). Its utilities sit in cascade layers, so these win. */
+
+.tl-mint-success-dialog-root {
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.tl-mint-success-token-image {
+  border: 2px solid var(--ink);
+}
+
+/* Loading: drifting Ben-Day dots with a spinning starburst and a "BAKING!" sound effect. */
+.tl-mint-success-token-placeholder {
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+  background-color: var(--surface-alt);
+  background-image: radial-gradient(circle, rgba(217, 56, 30, 0.55) 28%, transparent 30%);
+  background-size: 18px 18px;
+  animation: ff-dots 1.6s linear infinite;
+}
+
+.tl-mint-success-token-placeholder::before,
+.tl-mint-success-token-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.tl-mint-success-token-placeholder::before {
+  width: 78cqmin;
+  height: 78cqmin;
+  background: #f2c230;
+  clip-path: polygon(
+    50% 0%, 57.3% 17.8%, 71.7% 5%, 70.6% 24.2%, 89.1% 18.8%, 79.7% 35.7%, 98.7% 38.9%,
+    83% 50%, 98.7% 61.1%, 79.7% 64.3%, 89.1% 81.2%, 70.6% 75.8%, 71.7% 95%, 57.3% 82.2%,
+    50% 100%, 42.7% 82.2%, 28.3% 95%, 29.4% 75.8%, 10.9% 81.2%, 20.3% 64.3%, 1.3% 61.1%,
+    17% 50%, 1.3% 38.9%, 20.3% 35.7%, 10.9% 18.8%, 29.4% 24.2%, 28.3% 5%, 42.7% 17.8%
+  );
+  animation: ff-burst 2.4s ease-in-out infinite;
+}
+
+.tl-mint-success-token-placeholder::after {
+  content: "BAKING!";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 15cqmin;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  -webkit-text-stroke: 0.9cqmin var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0.9cqmin 0.9cqmin 0 var(--ink);
+  animation: ff-pop 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes ff-dots {
+  to {
+    background-position: 18px 18px;
+  }
+}
+
+@keyframes ff-burst {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(12deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes ff-pop {
+  from {
+    transform: rotate(-8deg) scale(0.94);
+  }
+  to {
+    transform: rotate(-4deg) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-mint-success-token-placeholder,
+  .tl-mint-success-token-placeholder::before,
+  .tl-mint-success-token-placeholder::after {
+    animation: none;
+  }
+}

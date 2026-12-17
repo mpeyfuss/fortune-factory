@@ -1,0 +1,25 @@
+{
+  "name": "fortune-factory-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:mainnet": "vite --mode production",
+    "build": "tsc --noEmit && vite build",
+    "build:testnet": "tsc --noEmit && vite build --mode development",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@transientlabs/tl-embeds": "latest",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  }
+}
