@@ -1,4 +1,5 @@
 import { appConfig } from "../config/env";
+import { RevealModal } from "./RevealModal";
 
 export function MintPanel() {
   return (
@@ -15,8 +16,10 @@ export function MintPanel() {
           slug={appConfig.slug}
           refresh-interval="10000"
           view-on-transient="true"
+          hide-success-dialog="true"
         />
       </div>
+      <RevealModal />
     </aside>
   );
 }

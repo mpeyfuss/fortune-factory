@@ -452,14 +452,29 @@ h3 {
   border-bottom: 1px solid var(--rule);
 }
 
-.table tr:last-child th,
-.table tr:last-child td {
+.table thead th {
+  background: var(--surface-alt);
+  border-bottom: 1.5px solid var(--ink);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
   border-bottom: 0;
 }
 
 .table th {
   font-weight: 700;
   white-space: nowrap;
+}
+
+.table .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .table td.mono {
@@ -472,20 +487,168 @@ h3 {
   text-align: right;
 }
 
-/* Mint success dialog (from tl-embeds). Its utilities sit in cascade layers, so these win. */
+.traits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
 
-.tl-mint-success-dialog-root {
+.traits-print {
+  margin-top: 1.25rem;
+}
+
+.trait-note {
+  color: var(--ink-muted);
+  font-size: 0.88em;
+}
+
+.trait-sub {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--ink-muted);
+  font-size: 0.88em;
+}
+
+.table--contracts th,
+.table--contracts td {
+  vertical-align: middle;
+}
+
+.addr-short {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .traits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .addr-full {
+    display: none;
+  }
+
+  .addr-short {
+    display: inline;
+  }
+
+  .table--contracts th,
+  .table--contracts td {
+    padding: 0.65rem 0.65rem;
+  }
+
+  .table--contracts td.mono {
+    word-break: normal;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .table--contracts th {
+    white-space: normal;
+  }
+}
+
+/* Reveal modal */
+
+.reveal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(24, 22, 21, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.reveal-dialog {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: var(--surface);
   border: 2px solid var(--ink);
+  border-radius: 4px;
   box-shadow: 6px 6px 0 var(--ink);
 }
 
-.tl-mint-success-token-image {
-  border: 2px solid var(--ink);
+.reveal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.reveal-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.reveal-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.reveal-fallback p {
+  margin: 0;
+  max-width: 30ch;
+}
+
+.reveal-footer {
+  margin-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+
+.reveal-meta {
+  min-width: 0;
+}
+
+.reveal-token-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.reveal-hint {
+  margin: 0.1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.reveal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.reveal-empty p {
+  margin: 0;
+  font-weight: 700;
 }
 
 /* Loading: drifting Ben-Day dots with a spinning starburst and a "BAKING!" sound effect. */
-.tl-mint-success-token-placeholder {
+.reveal-placeholder {
   position: relative;
+  width: 100%;
+  height: 100%;
   container-type: size;
   overflow: hidden;
   background-color: var(--surface-alt);
@@ -494,15 +657,15 @@ h3 {
   animation: ff-dots 1.6s linear infinite;
 }
 
-.tl-mint-success-token-placeholder::before,
-.tl-mint-success-token-placeholder::after {
+.reveal-placeholder::before,
+.reveal-placeholder::after {
   content: "";
   position: absolute;
   inset: 0;
   margin: auto;
 }
 
-.tl-mint-success-token-placeholder::before {
+.reveal-placeholder::before {
   width: 78cqmin;
   height: 78cqmin;
   background: #f2c230;
@@ -515,7 +678,7 @@ h3 {
   animation: ff-burst 2.4s ease-in-out infinite;
 }
 
-.tl-mint-success-token-placeholder::after {
+.reveal-placeholder::after {
   content: "BAKING!";
   display: flex;
   align-items: center;
@@ -558,9 +721,9 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tl-mint-success-token-placeholder,
-  .tl-mint-success-token-placeholder::before,
-  .tl-mint-success-token-placeholder::after {
+  .reveal-placeholder,
+  .reveal-placeholder::before,
+  .reveal-placeholder::after {
     animation: none;
   }
 }

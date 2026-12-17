@@ -16,6 +16,32 @@ interface TLMintPage721Props extends DetailedHTMLProps<HTMLAttributes<HTMLElemen
   "minted-offset"?: string | number;
 }
 
+export interface TLMint721Log {
+  address?: string;
+  topics?: string[];
+  data?: string;
+}
+
+export interface TLMint721EventDetail {
+  sender: string;
+  chainId: number;
+  contractAddress: string;
+  logs: TLMint721Log[];
+}
+
+declare global {
+  interface Window {
+    tlConfig?: {
+      mode?: "light" | "dark";
+      appName?: string;
+      appDescription?: string;
+      testnet?: boolean;
+      walletConnectProjectId?: string;
+      rpcUrls?: Record<string, string | undefined>;
+    };
+  }
+}
+
 declare module "react" {
   namespace JSX {
     interface IntrinsicElements {

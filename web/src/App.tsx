@@ -12,8 +12,8 @@ export function App() {
         <header className="hero">
           <h1>Fortune Factory</h1>
           <p>
-            Fortune Factory is an autonomous, onchain factory baking fortunes. Each mint produces a
-            generative fortune cookie and a unique fortune using ChatEVM onchain intelligence.
+            Onchain generative fortune cookies. Each mint bakes a unique cookie and pulls its
+            fortune straight from ChatEVM on Ethereum.
           </p>
           <p className="tagline">The future is freshly baked.</p>
         </header>

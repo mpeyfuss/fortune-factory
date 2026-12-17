@@ -1,6 +1,6 @@
-# Fortune Factory — Web
+# Fortune Factory Web
 
-Vite + Bun frontend for the **Fortune Factory** onchain developer experiment.
+Vite + Bun frontend for Fortune Factory.
 
 ## Quick Start
 

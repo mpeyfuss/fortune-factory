@@ -36,7 +36,7 @@ function transientEmbedsPlugin(env) {
   const tlConfig = {
     mode: "light",
     appName: "Fortune Factory",
-    appDescription: "An autonomous, onchain factory baking fortunes.",
+    appDescription: "Onchain generative fortune cookies backed by ChatEVM.",
     testnet: isTestnet,
     ...(env.VITE_WALLETCONNECT_PROJECT_ID
       ? { walletConnectProjectId: env.VITE_WALLETCONNECT_PROJECT_ID }

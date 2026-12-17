@@ -15,6 +15,34 @@ const RENDERER_SNIPPET = `function getExtraParams(uint256 tokenId)
     return params;
 }`;
 
+const FLAVOR_TIERS = [
+  { tier: "Common", odds: "60%" },
+  { tier: "Uncommon", odds: "27%" },
+  { tier: "Rare", odds: "10%" },
+  { tier: "Epic", odds: "2.5%" },
+  { tier: "Legendary", note: "Solid Gold", odds: "0.5%" },
+];
+
+const SPECIAL_EDITIONS = [
+  { name: "Holo Foil", odds: "5%" },
+  { name: "Misprint", odds: "2%" },
+  { name: "Diamond Hands", odds: "1.25%" },
+  { name: "Golden Ticket", odds: "1%" },
+  { name: "Pencils", odds: "0.2%" },
+  { name: "Cover Issue", odds: "0.1%" },
+  { name: "Golden Age", odds: "1 in 3,000" },
+];
+
+const PRINT_STYLES = [
+  {
+    name: "Backdrop",
+    details: "Sunburst, Ben-Day Dots, Speed Lines, Halftone Fade, Stripes, Checker",
+    count: "6",
+  },
+  { name: "Ink palette", count: "8" },
+  { name: "Print registration", count: "4" },
+];
+
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="section">
@@ -24,33 +52,34 @@ export function HowItWorks() {
         <div className="prose">
           <h3>The fortune</h3>
           <p>
-            Each token&apos;s fortune comes from{" "}
+            Fortunes come from{" "}
             <a href={CHATEVM_URL} target="_blank" rel="noreferrer">
               ChatEVM
             </a>
-            , a small language model that runs inside the EVM. The rendering contract asks it
-            &ldquo;Tell me my fortune&rdquo; using <code>replay</code> with a seed derived from the
-            token ID, so the same token always gets the same answer. No API, no oracle.
+            , a small language model that runs directly on Ethereum. When metadata is requested,
+            the rendering contract calls <code>replay</code> with the prompt &ldquo;Tell me my
+            fortune&rdquo; and a seed hashed from the token ID, so the same token always produces
+            the same reply.
           </p>
           <p>
-            Minting costs the same as any other NFT. The fortune isn&apos;t saved in storage at
-            mint. It&apos;s generated fresh whenever the token is viewed, and it always comes out
-            the same.
+            Because the fortune is computed on read instead of written to storage at mint, minting
+            costs normal ERC-721 gas.
           </p>
 
           <h3>The art</h3>
           <p>
-            The artwork is a single ~72 KB HTML file with its fonts inlined and no external
-            requests. It&apos;s stored on Ethereum in chunks as event logs, which anyone can fetch
-            and concatenate to rebuild the file. An{" "}
+            The artwork is a self-contained ~72 KB HTML file with inline fonts and zero external
+            dependencies. The full script lives both onchain (chunked into event logs on the
+            rendering contract so anyone can rebuild it from Ethereum history) and on{" "}
             <a href={appConfig.scriptUrl} target="_blank" rel="noreferrer">
-              IPFS copy
+              IPFS
             </a>{" "}
-            is there for convenience.
+            for direct loading.
           </p>
           <p>
-            Token ID and blockhash seed the PRNG that picks the traits. The ChatEVM fortune is
-            printed on the slip inside.
+            Each token&apos;s ID and mint blockhash drive the random generator that picks its
+            flavor, print style, and any special editions. Click the cookie (or press Enter or
+            Space) to crack it open and read the ChatEVM fortune and six lucky numbers inside.
           </p>
         </div>
 
@@ -63,37 +92,73 @@ export function HowItWorks() {
       </div>
 
       <h3 className="table-title">Traits</h3>
-      <div className="table-wrap">
-        <table className="table">
+      <div className="traits-grid">
+        <div className="table-wrap">
+          <table className="table table--traits">
+            <thead>
+              <tr>
+                <th scope="col">Flavor tier (22 total)</th>
+                <th scope="col" className="num">
+                  Odds
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {FLAVOR_TIERS.map((row) => (
+                <tr key={row.tier}>
+                  <td>
+                    {row.tier}
+                    {row.note && <span className="trait-note"> ({row.note})</span>}
+                  </td>
+                  <td className="num mono">{row.odds}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="table-wrap">
+          <table className="table table--traits">
+            <thead>
+              <tr>
+                <th scope="col">Special edition</th>
+                <th scope="col" className="num">
+                  Odds
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {SPECIAL_EDITIONS.map((row) => (
+                <tr key={row.name}>
+                  <td>{row.name}</td>
+                  <td className="num mono">{row.odds}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="table-wrap traits-print">
+        <table className="table table--traits">
+          <thead>
+            <tr>
+              <th scope="col">Print style</th>
+              <th scope="col" className="num">
+                Variations
+              </th>
+            </tr>
+          </thead>
           <tbody>
-            <tr>
-              <th scope="row">Flavors</th>
-              <td>
-                22 flavors in five tiers: Common 60%, Uncommon 27%, Rare 10%, Epic 2.5%, and
-                Legendary 0.5% (Solid Gold).
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Print style</th>
-              <td>
-                6 backdrops (Sunburst, Ben-Day Dots, Speed Lines, Halftone Fade, Stripes,
-                Checker), 8 ink palettes, and 4 print registrations.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Special editions</th>
-              <td>
-                Holo Foil 5%, Misprint 2%, Diamond Hands 1.25%, Golden Ticket 1%, Pencils 0.2%,
-                Cover Issue 0.1%, Golden Age 1 in 3,000.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Reveal</th>
-              <td>
-                Click, or press Enter or Space, to crack the cookie and reveal the fortune and six
-                lucky numbers.
-              </td>
-            </tr>
+            {PRINT_STYLES.map((row) => (
+              <tr key={row.name}>
+                <td>
+                  {row.name}
+                  {row.details && <span className="trait-sub">{row.details}</span>}
+                </td>
+                <td className="num mono">{row.count}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

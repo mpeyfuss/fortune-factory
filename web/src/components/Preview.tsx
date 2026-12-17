@@ -2,10 +2,12 @@ import { useMemo, useState } from "react";
 import { appConfig } from "../config/env";
 
 const SAMPLE_FORTUNES = [
-  "A quiet block holds the loudest signal.",
-  "Your next bold commit will outlast you.",
-  "Good luck follows those who verify their own state.",
-  "Trust the seed; the paper inside was already written.",
+  "A small detour will turn out to be the best part of your week.",
+  "You are about to find something you forgot you were looking for.",
+  "Take the afternoon off. Your future self will thank you.",
+  "Good news will arrive sooner than you expect.",
+  "Try the thing you have been putting off since Tuesday.",
+  "An old friend is thinking about you today.",
 ];
 
 function randomHex(bytes: number): string {
@@ -71,7 +73,7 @@ export function Preview() {
         </div>
         <div className="preview-caption">
           <p>Click the cookie to crack it open.</p>
-          <p className="preview-caption-note">Preview fortunes are samples. Minted ones come from ChatEVM.</p>
+          <p className="preview-caption-note">Sample fortunes only. Minted tokens get theirs from ChatEVM.</p>
         </div>
       </div>
     </section>
